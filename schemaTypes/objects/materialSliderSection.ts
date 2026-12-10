@@ -1,4 +1,6 @@
+import type {Rule} from 'sanity'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {textLinkAnnotation} from './textLink'
 
 export const materialSliderSection = defineType({
   name: 'materialSliderSection',
@@ -44,7 +46,7 @@ export const materialSliderSection = defineType({
           lists: [{title: 'Ненумерований список', value: 'bullet'}],
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
@@ -62,7 +64,7 @@ export const materialSliderSection = defineType({
           lists: [{title: 'Ненумерований список', value: 'bullet'}],
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
@@ -93,6 +95,7 @@ export const materialSliderSection = defineType({
                   type: 'string',
                   title: 'Альтернативний текст',
                   description: 'Важливо для SEO та доступності',
+                  validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
                 },
               ],
               validation: (rule) => rule.required(),

@@ -1,5 +1,7 @@
+import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
 import {slugify} from '../utils/slugify'
+import {textLinkAnnotation} from '../objects/textLink'
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -33,6 +35,7 @@ export const blogPost = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),
@@ -50,6 +53,7 @@ export const blogPost = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),
@@ -92,10 +96,11 @@ export const blogPost = defineType({
               {title: 'Курсив', value: 'em'},
             ],
             annotations: [
+              textLinkAnnotation,
               {
                 name: 'link',
                 type: 'object',
-                title: 'Посилання',
+                title: 'Кнопка-посилання',
                 fields: [
                   {
                     name: 'href',
@@ -126,6 +131,7 @@ export const blogPost = defineType({
               type: 'string',
               title: 'Альтернативний текст',
               description: 'Важливо для SEO та доступності',
+              validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
             },
           ],
         },

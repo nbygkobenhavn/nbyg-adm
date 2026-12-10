@@ -1,4 +1,6 @@
+import type {Rule} from 'sanity'
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {textLinkAnnotation} from './textLink'
 
 export const roofTypesSection = defineType({
   name: 'roofTypesSection',
@@ -27,7 +29,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
@@ -48,7 +50,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
@@ -69,7 +71,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
@@ -93,6 +95,7 @@ export const roofTypesSection = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),

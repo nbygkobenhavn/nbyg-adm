@@ -1,4 +1,6 @@
+import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
+import {textLinkAnnotation} from './textLink'
 
 export const imageTextButtonSection = defineType({
   name: 'imageTextButtonSection',
@@ -39,6 +41,7 @@ export const imageTextButtonSection = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
     }),
@@ -73,7 +76,7 @@ export const imageTextButtonSection = defineType({
 
           marks: {
             decorators: [],
-            annotations: [],
+            annotations: [textLinkAnnotation],
           },
         },
       ],
