@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {slugify} from '../utils/slugify'
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -62,13 +63,7 @@ export const blogPost = defineType({
       options: {
         source: 'heroTitle',
         maxLength: 96,
-        slugify: (input: string) =>
-          input
-            .toLowerCase()
-            .trim()
-            .replace(/[^a-z0-9а-яіїєґ/\s-]/g, '')
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-'),
+        slugify,
         isUnique: (value, context) => context.defaultIsUnique(value, context),
       },
     }),
