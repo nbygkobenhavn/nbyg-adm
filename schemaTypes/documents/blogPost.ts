@@ -1,3 +1,4 @@
+import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
 import {DocumentTextIcon, LinkIcon} from '@sanity/icons'
 import {slugify} from '../utils/slugify'
@@ -52,6 +53,7 @@ export const blogPost = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),
@@ -69,6 +71,7 @@ export const blogPost = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),
@@ -176,6 +179,7 @@ export const blogPost = defineType({
               type: 'string',
               title: 'Альтернативний текст',
               description: 'Важливо для SEO та доступності',
+              validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
             },
           ],
         },
