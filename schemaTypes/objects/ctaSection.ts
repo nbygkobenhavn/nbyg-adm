@@ -1,3 +1,4 @@
+import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
 
 export const ctaSection = defineType({
@@ -39,6 +40,7 @@ export const ctaSection = defineType({
           type: 'string',
           title: 'Альтернативний текст',
           description: 'Важливо для SEO та доступності',
+          validation: (rule: Rule) => rule.required().warning('Додайте alt-текст: опишіть, що на фото'),
         },
       ],
       validation: (rule) => rule.required(),

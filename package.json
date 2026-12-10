@@ -15,6 +15,7 @@
     "sanity"
   ],
   "dependencies": {
+    "@sanity/icons": "^3.8.0",
     "@sanity/table": "^2.0.0",
     "@sanity/vision": "4.19.0",
     "react": "^19.1",
