@@ -1,5 +1,24 @@
 import {defineField, defineType} from 'sanity'
+import {DocumentTextIcon, LinkIcon} from '@sanity/icons'
 import {slugify} from '../utils/slugify'
+
+// Як показувати посилання в статті: текстом у реченні чи окремою кнопкою.
+// Порожнє значення (старі посилання) = автоматично: кнопка, якщо посилання
+// займає весь абзац, інакше текст.
+const linkStyleField = {
+  name: 'style',
+  type: 'string',
+  title: 'Вигляд',
+  options: {
+    list: [
+      {title: 'Текст (в реченні)', value: 'text'},
+      {title: 'Кнопка', value: 'button'},
+    ],
+    layout: 'radio',
+    direction: 'horizontal',
+  },
+  initialValue: 'text',
+}
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -93,14 +112,44 @@ export const blogPost = defineType({
             ],
             annotations: [
               {
+                name: 'internalLink',
+                type: 'object',
+                title: 'Внутрішнє посилання (сторінка сайту)',
+                icon: DocumentTextIcon,
+                description:
+                  'Виділіть слово або фразу в тексті і оберіть сторінку сайту: послугу, статтю або проєкт. Адреса підставиться автоматично і не зламається, якщо slug зміниться.',
+                fields: [
+                  {
+                    name: 'reference',
+                    type: 'reference',
+                    title: 'Сторінка',
+                    to: [{type: 'page'}, {type: 'blogPost'}, {type: 'projectPage'}],
+                    options: {disableNew: true},
+                    validation: (rule) => rule.required(),
+                  },
+                  {
+                    name: 'anchor',
+                    type: 'string',
+                    title: 'Якір (необовʼязково)',
+                    description: 'Наприклад: pris. Посилання поведе на /сторінка#pris',
+                  },
+                  linkStyleField,
+                ],
+              },
+              {
                 name: 'link',
                 type: 'object',
-                title: 'Посилання',
+                title: 'Посилання за URL',
+                icon: LinkIcon,
+                description:
+                  'Для зовнішніх сайтів або ручної адреси. Для сторінок цього сайту краще використовувати «Внутрішнє посилання».',
                 fields: [
                   {
                     name: 'href',
                     type: 'string',
                     title: 'URL',
+                    description:
+                      'Зовнішнє: https://... Внутрішнє: відносна адреса, наприклад /byggeydelser/tag',
                     validation: (rule) => rule.required(),
                   },
                   {
@@ -109,6 +158,7 @@ export const blogPost = defineType({
                     title: 'Відкривати в новій вкладці',
                     initialValue: false,
                   },
+                  linkStyleField,
                 ],
               },
             ],
