@@ -1,6 +1,5 @@
 import type {Rule} from 'sanity'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {textLinkAnnotation} from './textLink'
 
 export const roofTypesSection = defineType({
   name: 'roofTypesSection',
@@ -29,7 +28,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],
@@ -50,7 +49,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],
@@ -71,7 +70,7 @@ export const roofTypesSection = defineType({
           ],
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],

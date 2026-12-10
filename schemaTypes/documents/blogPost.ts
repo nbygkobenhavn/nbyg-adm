@@ -1,7 +1,6 @@
 import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
 import {slugify} from '../utils/slugify'
-import {textLinkAnnotation} from '../objects/textLink'
 
 export const blogPost = defineType({
   name: 'blogPost',
@@ -96,11 +95,10 @@ export const blogPost = defineType({
               {title: 'Курсив', value: 'em'},
             ],
             annotations: [
-              textLinkAnnotation,
               {
                 name: 'link',
                 type: 'object',
-                title: 'Кнопка-посилання',
+                title: 'Посилання',
                 fields: [
                   {
                     name: 'href',

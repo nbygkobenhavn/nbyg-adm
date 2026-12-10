@@ -1,6 +1,5 @@
 import type {Rule} from 'sanity'
 import {defineField, defineType} from 'sanity'
-import {textLinkAnnotation} from './textLink'
 
 export const imageTextButtonSection = defineType({
   name: 'imageTextButtonSection',
@@ -76,7 +75,7 @@ export const imageTextButtonSection = defineType({
 
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],

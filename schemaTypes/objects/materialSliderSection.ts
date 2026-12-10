@@ -1,6 +1,5 @@
 import type {Rule} from 'sanity'
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {textLinkAnnotation} from './textLink'
 
 export const materialSliderSection = defineType({
   name: 'materialSliderSection',
@@ -46,7 +45,7 @@ export const materialSliderSection = defineType({
           lists: [{title: 'Ненумерований список', value: 'bullet'}],
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],
@@ -64,7 +63,7 @@ export const materialSliderSection = defineType({
           lists: [{title: 'Ненумерований список', value: 'bullet'}],
           marks: {
             decorators: [],
-            annotations: [textLinkAnnotation],
+            annotations: [],
           },
         },
       ],
